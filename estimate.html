@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get a Ballpark | Pruitt Contractor Services — Dumpster, Clearing & Tree Quoting Tool</title>
+<meta name="description" content="Get a ballpark in about a minute: roll-off dumpster sizes, land clearing by the acre, tree removal by count and size. 2026 central-Indiana market ranges — exact quote free.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span><b>Fast. Reliable. Affordable.</b> &middot; Nineveh, Indiana</span><span>Mon&ndash;Fri 8&ndash;5 &middot; Sat 8&ndash;12 &middot; Free quotes (317) 445-7288</span></div></div>
+<header class="site"><div class="hbar">
+<a class="brandlock" href="index.html"><img src="assets/img/logo.png" alt="Pruitt Contractor Services logo — recreated for this demo"><span class="bt">Pruitt Contractor Services<small>Hauling &middot; Clearing &middot; Dumpsters &middot; Nineveh, IN</small></span></a>
+<nav class="main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="reviews.html">Reviews</a><a href="estimate.html" class="active">Get a Ballpark</a><a href="contact.html">Contact</a><a class="socbtn" href="social-pitch.html">See your social media</a><a class="callbtn" href="tel:+13174457288">(317) 445-7288</a></nav>
+</div></header>
+<main id="main">
+
+<section class="pagehero"><img class="bgimg" src="assets/img/dumpster-driveway.jpg" alt=""><div class="wrap"><h1>Get a Ballpark — Dumpster, Clearing, or Trees</h1><p>Pick a dumpster size, an acreage, or a tree count and see a ballpark on the spot. Market-range numbers — your exact quote is free, after we see the job.</p></div></section>
+<section><div class="wrap">
+<div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center"><span class="kick">Instant quoting tool</span><h2 class="sec">Three counters, <em>one ballpark</em></h2><p class="sub" style="margin-left:auto;margin-right:auto">Your picks and ballpark attach to the quote form automatically.</p>
+<ol class="est-steps"><li><span>1</span>Pick the job</li><li><span>2</span>Set the size</li><li><span>3</span>See your ballpark</li><li><span>4</span>Send your request</li></ol></div>
+<div class="pswitch" style="max-width:720px"><button type="button" class="mode-btn on" data-mode="dumpster">Roll-Off Dumpster<small>Size &times; rental &times; material</small></button><button type="button" class="mode-btn" data-mode="clearing">Land Clearing<small>Acres &times; how thick it stands</small></button><button type="button" class="mode-btn" data-mode="tree">Tree Removal<small>Count &times; size class</small></button></div>
+<div class="est-tool">
+<div>
+<div class="est-panel" id="panel-dumpster">
+<h3>The dumpster</h3><p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">The Bag is Pruitt's own published flat price. Roll-offs are ballparked — Pruitt publishes no roll-off price list.</p>
+<div class="field"><label for="d-size">Size</label><select id="d-size"><option value="bag">Dumpster-in-a-Bag</option><option value="10">10-yard roll-off</option><option value="15">15-yard roll-off</option><option value="20" selected>20-yard roll-off</option><option value="30">30-yard roll-off</option></select></div>
+<div class="field"><label for="d-period">How long do you need it?</label><select id="d-period"><option value="7">Up to 7 days</option><option value="14">Up to 14 days</option><option value="30">Up to 30 days</option></select></div>
+<div class="field"><label for="d-material">What's going in it?</label><select id="d-material"><option value="household">Household junk & cleanout</option><option value="construction">Remodel / construction debris</option><option value="heavy">Heavy — concrete, dirt, roofing</option></select></div>
+</div>
+<div class="est-panel" id="panel-clearing" style="display:none">
+<h3>The land</h3><p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">One acre is about a football field without the end zones. Density is how thick it stands.</p>
+<div class="field"><label for="c-acres">How much land?</label><select id="c-acres"><option value="0.25">Quarter acre</option><option value="0.5">Half acre</option><option value="1" selected>1 acre</option><option value="2">2 acres</option><option value="3">3 acres</option><option value="5">5 acres</option><option value="10">10 acres</option></select></div>
+<div class="field"><label for="c-density">How thick is it?</label><select id="c-density"><option value="light">Light brush & saplings</option><option value="moderate" selected>Moderate woods</option><option value="heavy">Heavy woods</option></select></div>
+</div>
+<div class="est-panel" id="panel-tree" style="display:none">
+<h3>The trees</h3><p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">Count the trees, pick the size class that fits most of them.</p>
+<input type="hidden" id="t-count" value="1">
+<div class="orow"><div class="nm"><b>Trees coming down</b><span>Tap + for each tree</span></div>
+<div class="qty"><button type="button" id="t-minus" aria-label="One fewer tree">&minus;</button><span class="qv" id="t-count-q">1</span><button type="button" id="t-plus" aria-label="One more tree">+</button></div></div>
+<div class="field" style="margin-top:14px"><label for="t-size">Size class</label><select id="t-size"><option value="small">Small — under 30 ft</option><option value="medium" selected>Medium — 30 to 60 ft</option><option value="large">Large — 60 ft and up</option></select></div>
+<label style="display:flex;gap:9px;align-items:center;font-size:.97rem;cursor:pointer;padding:6px 0"><input type="checkbox" id="t-stump" style="width:18px;height:18px;accent-color:var(--brand)"> Grind the stumps too <span style="color:var(--muted)">(+$75&ndash;$175 per stump)</span></label>
+</div>
+</div>
+<div class="est-panel">
+<div class="est-panel-head"><div><h3>Your live ballpark</h3><p>Updates as you pick</p></div></div>
+<div class="measure-grid"><div class="measure"><span>Job</span><b id="m-primary">&mdash;</b></div><div class="measure"><span>Details</span><b id="m-secondary">&mdash;</b></div><p class="measure-source" id="m-source">Make a pick and start</p></div>
+<div class="quote-card" id="quote-card" aria-live="polite"><span class="quote-kicker">Estimated Ballpark</span><div class="quote-range" id="quote-range">Pick a size to see your ballpark</div><p class="quote-basis" id="quote-basis">Your ballpark updates live as you choose, and changes with the options you pick.</p><p class="quote-fine">Market-range ballpark — exact quote after we see the job. Final price confirmed at your free quote.</p><a class="btn btn-accent" href="#estimate-form">Send this quote request &darr;</a></div>
+</div>
+</div>
+</div></section>
+<section class="tint"><div class="wrap"><div class="contact-grid">
+<div class="form-card"><h2 style="font-family:var(--disp);margin-bottom:8px">Request your free exact quote</h2><p style="color:var(--muted);margin-bottom:14px">Your picks and ballpark attach automatically. Add the details and send.</p>
+<form id="estimate-form">
+<div class="form-grid">
+<div class="field"><label for="name">Name</label><input id="name" type="text" autocomplete="name" required placeholder="Your full name"></div>
+<div class="field"><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" required placeholder="(317) 555-0100"></div>
+<div class="field"><label for="property-address">Property Address</label><input id="property-address" type="text" autocomplete="street-address" placeholder="Street, city"></div>
+<div class="field"><label for="service">Project type</label><select id="service"><option>Roll-off dumpster service</option><option>Debris hauling</option><option>Demolition</option><option>Land clearing</option><option>Tree removal</option><option>Stump grinding</option><option>Gravel driveway</option><option>Trenching</option><option>Not sure yet</option></select></div>
+<div class="field full"><label for="details">Tell us about your project</label><textarea id="details" placeholder="e.g. 20-yard can for a garage cleanout in Franklin, needed the week of the 12th — driveway is gravel, gate on the left."></textarea></div>
+<div class="field full"><p class="chip-label">Quick notes — tap any that apply:</p><div class="cond-chips"><button type="button" class="cond-chip" data-chip="Tight driveway or gate" aria-pressed="false">Tight driveway or gate</button><button type="button" class="cond-chip" data-chip="Soft ground — watch the weight" aria-pressed="false">Soft ground</button><button type="button" class="cond-chip" data-chip="Storm damage" aria-pressed="false">Storm damage</button><button type="button" class="cond-chip" data-chip="2027 season is fine" aria-pressed="false">2027 season is fine</button><button type="button" class="cond-chip" data-chip="Need it soon" aria-pressed="false">Need it soon</button><button type="button" class="cond-chip" data-chip="Contractor / job site" aria-pressed="false">Contractor / job site</button></div></div>
+<div class="field full"><p class="attach-summary" id="attach-summary" hidden></p></div>
+<input type="hidden" id="ballpark_range" name="ballpark_range">
+<div class="field full"><button class="btn btn-brand" type="submit">Send Quote Request</button></div>
+</div>
+<p class="form-note">We respect your privacy. Your details are only used to respond to your request. Ballpark ranges are market-range estimates only.</p>
+<div class="form-success" role="status">Thanks! Your quote request was received. We'll be in touch within one business day.</div>
+</form></div>
+<aside>
+<div class="info-card"><h3>Prefer to talk?</h3><a class="big-phone" href="tel:+13174457288">(317) 445-7288</a>
+<ul class="info-list"><li><b>Text or call</b><span>(317) 366-2539 — a photo of the job helps</span></li><li><b>Based in</b><span>792 E 775 S, Nineveh, IN 46164</span></li><li><b>Facebook</b><a href="https://www.facebook.com/158813657655952/">Message the page any time</a></li><li><b>Quotes</b><span>Free, no pressure</span></li></ul></div>
+<div class="why-card"><h3>How these ballparks work</h3><p style="font-size:.94rem;margin-bottom:8px">The tool multiplies your picks by current 2026 central-Indiana market ranges (below). It is a ballpark engine, not Pruitt pricing — the company publishes no price list, with one exception noted first. Your exact quote is free, after the job is seen.</p><ul class="checks"><li>Dumpster-in-a-Bag: <b>$150 flat</b> — Pruitt's own published price (their Facebook post, Dec 2026): bag, delivery, and pickup included</li><li>Roll-off cans: 10 yd $325&ndash;$475 · 15 yd $375&ndash;$550 · 20 yd $425&ndash;$625 · 30 yd $525&ndash;$775 — delivery, pickup, standard rental, typical disposal</li><li>Rental length adjusts it: up to 7 days ×1.0 · 14 days ×1.12 · 30 days ×1.3. Material: household ×1.0 · construction debris ×1.1 · heavy (concrete/dirt/roofing) ×1.3</li><li>Land clearing: $1,200&ndash;$3,500 per acre × density (light brush ×0.8 · moderate woods ×1.2 · heavy woods ×1.8)</li><li>Tree removal per tree: small (under 30 ft) $300&ndash;$700 · medium (30&ndash;60 ft) $600&ndash;$1,200 · large (60 ft+) $1,100&ndash;$2,200; stump grinding +$75&ndash;$175 per stump</li></ul><p style="margin-top:10px"><b>Market-range ballpark — exact quote after we see the job.</b></p></div>
+</aside>
+</div></div></section>
+<script type="application/json" id="quote-config">{"dumpster": {"sizes": [{"key": "bag", "label": "Dumpster-in-a-Bag", "flat": 150}, {"key": "10", "label": "10-yard roll-off", "low": 325, "high": 475}, {"key": "15", "label": "15-yard roll-off", "low": 375, "high": 550}, {"key": "20", "label": "20-yard roll-off", "low": 425, "high": 625}, {"key": "30", "label": "30-yard roll-off", "low": 525, "high": 775}], "periods": [{"key": "7", "label": "Up to 7 days", "mult": 1.0}, {"key": "14", "label": "Up to 14 days", "mult": 1.12}, {"key": "30", "label": "Up to 30 days", "mult": 1.3}], "materials": [{"key": "household", "label": "Household junk & cleanout", "mult": 1.0}, {"key": "construction", "label": "Remodel / construction debris", "mult": 1.1}, {"key": "heavy", "label": "Heavy \u2014 concrete, dirt, roofing", "mult": 1.3}]}, "clearing": {"acreLow": 1200, "acreHigh": 3500, "densities": [{"key": "light", "label": "Light brush & saplings", "mult": 0.8}, {"key": "moderate", "label": "Moderate woods", "mult": 1.2}, {"key": "heavy", "label": "Heavy woods", "mult": 1.8}]}, "tree": {"stumpLow": 75, "stumpHigh": 175, "sizes": [{"key": "small", "label": "Small \u2014 under 30 ft", "low": 300, "high": 700}, {"key": "medium", "label": "Medium \u2014 30 to 60 ft", "low": 600, "high": 1200}, {"key": "large", "label": "Large \u2014 60 ft and up", "low": 1100, "high": 2200}]}}</script>
+<script src="estimate.js?v=1"></script>
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div><div class="foot-brand"><img src="assets/img/logo.png" alt="Pruitt Contractor Services logo — recreated for this demo"></div><p>Fast. Reliable. Affordable. A Nineveh, Indiana crew for the heavy outdoor work — debris hauling, demolition, land clearing, tree removal, stump grinding, gravel driveways, trenching, and roll-off dumpsters across Johnson County and the surrounding area.</p></div>
+<div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="about.html">About</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="estimate.html">Get a Ballpark</a></li><li><a href="social-pitch.html">Social Media</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h4>Services</h4><ul><li><a href="dumpster-service.html">Roll-Off Dumpsters</a></li><li><a href="debris-hauling.html">Debris Hauling</a></li><li><a href="demolition.html">Demolition</a></li><li><a href="land-clearing.html">Land Clearing</a></li><li><a href="tree-removal.html">Tree Removal</a></li><li><a href="stump-grinding.html">Stump Grinding</a></li><li><a href="gravel-driveways.html">Gravel Driveways</a></li><li><a href="trenching.html">Trenching</a></li></ul></div>
+<div><h4>Contact</h4><ul><li>792 E 775 S, Nineveh, IN 46164</li><li><a href="tel:+13174457288">(317) 445-7288</a></li><li><a href="tel:+13173662539">(317) 366-2539</a> (text or call)</li><li><a href="https://www.facebook.com/158813657655952/">Facebook — message the page</a></li><li>Mon&ndash;Fri 8 AM&ndash;5 PM &middot; Sat 8 AM&ndash;12 PM</li><li>Free quotes</li></ul></div>
+</div>
+<div class="fineprint">Demo preview built by ClimbPilot for Pruitt Contractor Services — a demonstration of a proposed website, not the business's live site. Facts shown come from the business's own public pages, posts, and filings. Photos on this demo are representative service imagery; Pruitt Contractor Services' own job photos appear on their Facebook page. &copy; 2026 ClimbPilot.</div>
+<div class="foot-bottom"><span>&copy; 2026 Pruitt Contractor Services LLC</span><span>Fast. Reliable. Affordable. &middot; Nineveh, Indiana</span></div>
+</div></footer>
+<div class="callbar"><a href="tel:+13174457288">&#128222; Call (317) 445-7288</a><a class="alt" href="estimate.html">Get a Ballpark</a></div>
+<script>
+document.querySelectorAll('form.demo').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var t=f.querySelector('.thanks');if(t){t.style.display='block';t.scrollIntoView({behavior:'smooth',block:'center'});}f.reset();});});
+</script>
+</body>
+</html>
