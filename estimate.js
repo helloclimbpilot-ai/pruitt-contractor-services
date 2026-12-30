@@ -1,4 +1,4 @@
-/* Pruitt Contractor Services — ballpark quoting tool.
+/* Pruitt Contractor Services — quick-quote tool.
    All ranges are 2026 central-Indiana MARKET ranges, labeled as estimates on-page.
    Pruitt publishes no roll-off pricing; the only company price in this tool is the
    Dumpster-in-a-Bag at $150, published by Pruitt on their own Facebook page (Dec 2026).
@@ -32,7 +32,7 @@
       var lo = round(s.low * p.mult * mt.mult, 25), hi = round(s.high * p.mult * mt.mult, 25);
       return { primary: s.label, secondary: p.label + ' \u00b7 ' + mt.label,
         range: money(lo) + ' \u2013 ' + money(hi),
-        basis: 'Market-range ballpark for a ' + s.label.toLowerCase() + ' roll-off: base ' + money(s.low) + '\u2013' + money(s.high) + ' (delivery, pickup, standard rental, typical disposal), adjusted for rental length and material weight. Pruitt publishes no roll-off prices \u2014 your exact quote is free.',
+        basis: 'Market-range estimate for a ' + s.label.toLowerCase() + ' roll-off: base ' + money(s.low) + '\u2013' + money(s.high) + ' (delivery, pickup, standard rental, typical disposal), adjusted for rental length and material weight. Pruitt publishes no roll-off prices \u2014 your exact quote is free.',
         source: '2026 central-Indiana market ranges \u00b7 formulas shown below', service: 'Roll-off dumpster service' };
     }
     if (state.mode === 'clearing') {
@@ -40,21 +40,21 @@
       var lo2 = round(a * cfg.clearing.acreLow * d.mult, 50), hi2 = round(a * cfg.clearing.acreHigh * d.mult, 50);
       return { primary: a + (a === 1 ? ' acre' : ' acres'), secondary: d.label,
         range: money(lo2) + ' \u2013 ' + money(hi2),
-        basis: 'Market-range ballpark: ' + money(cfg.clearing.acreLow) + '\u2013' + money(cfg.clearing.acreHigh) + ' per acre, adjusted for cover (' + d.label.toLowerCase() + ' \u00d7' + d.mult + '). Stumps, hauling distance, and access move the real number \u2014 the exact quote is free, after a look at the land.',
+        basis: 'Market-range estimate: ' + money(cfg.clearing.acreLow) + '\u2013' + money(cfg.clearing.acreHigh) + ' per acre, adjusted for cover (' + d.label.toLowerCase() + ' \u00d7' + d.mult + '). Stumps, hauling distance, and access move the real number \u2014 the exact quote is free, after a look at the land.',
         source: '2026 central-Indiana market ranges \u00b7 formulas shown below', service: 'Land clearing' };
     }
     var n = parseInt(el['t-count'].value, 10) || 0;
     var ts = lookup(cfg.tree.sizes, el['t-size'].value);
     if (n === 0) {
-      return { primary: '0 trees', secondary: ts.label, range: 'Add a tree to see your ballpark',
-        basis: 'Step the count up and the ballpark builds itself.', source: 'Pick a size class and start counting', service: 'Tree removal' };
+      return { primary: '0 trees', secondary: ts.label, range: 'Add a tree to see your quick quote',
+        basis: 'Step the count up and the quick quote builds itself.', source: 'Pick a size class and start counting', service: 'Tree removal' };
     }
     var lo3 = n * ts.low, hi3 = n * ts.high, extra = '';
     if (el['t-stump'].checked) { lo3 += n * cfg.tree.stumpLow; hi3 += n * cfg.tree.stumpHigh; extra = ' + stump grinding'; }
     lo3 = round(lo3, 25); hi3 = round(hi3, 25);
     return { primary: n + (n === 1 ? ' tree' : ' trees'), secondary: ts.label + extra,
       range: money(lo3) + ' \u2013 ' + money(hi3),
-      basis: 'Market-range ballpark: ' + money(ts.low) + '\u2013' + money(ts.high) + ' per ' + ts.label.toLowerCase() + ' tree, removal and haul-away' + (el['t-stump'].checked ? ', plus stump grinding at ' + money(cfg.tree.stumpLow) + '\u2013' + money(cfg.tree.stumpHigh) + ' per stump' : '') + '. Power lines, lean, and tight yards move the real number \u2014 the exact quote is free.',
+      basis: 'Market-range estimate: ' + money(ts.low) + '\u2013' + money(ts.high) + ' per ' + ts.label.toLowerCase() + ' tree, removal and haul-away' + (el['t-stump'].checked ? ', plus stump grinding at ' + money(cfg.tree.stumpLow) + '\u2013' + money(cfg.tree.stumpHigh) + ' per stump' : '') + '. Power lines, lean, and tight yards move the real number \u2014 the exact quote is free.',
       source: '2026 central-Indiana market ranges \u00b7 formulas shown below', service: 'Tree removal' };
   }
 
@@ -68,7 +68,7 @@
     el['quote-card'].classList.add('ready');
     el['ballpark_range'].value = r.range;
     el['attach-summary'].hidden = false;
-    el['attach-summary'].textContent = 'Attached from the tool: ' + r.primary + ' \u00b7 ' + r.secondary + ' \u00b7 Ballpark: ' + r.range;
+    el['attach-summary'].textContent = 'Attached from the tool: ' + r.primary + ' \u00b7 ' + r.secondary + ' \u00b7 Quick quote: ' + r.range;
     el['service'].value = r.service;
   }
 
